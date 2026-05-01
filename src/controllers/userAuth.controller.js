@@ -4,12 +4,8 @@ import { asyncHandler } from "../utils/asyncHandler.js";
 
 export const userController = asyncHandler(async (req, res) => {
     const { data } = req.body;
-    const user = await registerUser(req.body);
-
-    return res.status(200).json(
-        successResponse("user created successfully", 200)
-    );
-   // successResponse(res, user, "User registered successfully");
-
-
+    const ip = req.ip;
+    const userAgent = req.headers["user-agent"]
+    const user = await registerUser(req.body, ip, userAgent, res);
+    return successResponse(res, [], "User created successfully", 200);
 })

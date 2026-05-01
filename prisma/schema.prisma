@@ -12,6 +12,28 @@ model User {
   email    String  @unique
   name     String?
   password String
+  role     ROLE    @default(USER)
+  user_session user_session[]
 
   @@map("user")
+}
+
+model user_session {
+  id               Int     @id @default(autoincrement())
+  guid             String  @unique @default(uuid()) @db.Uuid
+  refreshTokenHash String
+  ip_address       String
+  userAgent        String
+  revoked          Boolean @default(false)
+
+  time DateTime @updatedAt
+
+  user_id Int
+  user    User? @relation(fields: [user_id], references: [id])
+}
+
+enum ROLE {
+  ADMIN
+  SUADMIN
+  USER
 }
